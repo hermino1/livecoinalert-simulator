@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="theme-color" content="#0c100d">
+ <title>Histórico de entradas · Live Coin Alert</title>
+ <link rel="icon" href="/lca-app-icon-192.png" type="image/png">
+ <link rel="stylesheet" href="/lca-app.css">
+ <script type="module" src="/walker-historico-entradas.mjs"></script>
+</head>
+<body>
+ <main class="app walker-results entry-history">
+  <nav class="walker-nav" aria-label="Live Coin Alert">
+   <a class="walker-mobile-link" href="/">Live Coin Alert</a>
+   <a class="walker-mobile-link" href="/simulador">Simulador</a>
+  </nav>
+  <h1>Histórico de entradas</h1>
+  <p class="simulation" id="history-start"></p>
+  <p class="simulation" id="history-status" role="status">Carregando entradas…</p>
+  <ul class="trades entry-history-list" id="entries" aria-label="Entradas do simulador"></ul>
+  <button class="walker-results-more" id="history-more" type="button" hidden>Carregar entradas anteriores</button>
+ </main>
+</body>
+</html>

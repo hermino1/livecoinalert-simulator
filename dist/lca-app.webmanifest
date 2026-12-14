@@ -1,0 +1,16 @@
+{
+  "id": "/app",
+  "name": "LiveCoinAlert · Simulação",
+  "short_name": "LiveCoinAlert",
+  "lang": "pt-BR",
+  "start_url": "/app",
+  "scope": "/app",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c100d",
+  "theme_color": "#0c100d",
+  "icons": [
+    {"src": "/lca-app-icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/lca-app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

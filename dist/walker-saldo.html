@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="theme-color" content="#151f17">
+ <meta name="apple-mobile-web-app-capable" content="yes">
+ <title>Walker · Simulador</title>
+ <link rel="manifest" href="/walker-saldo.webmanifest">
+ <link rel="apple-touch-icon" href="/lca-app-icon-192.png">
+ <link rel="icon" href="/lca-app-icon-192.png" type="image/png">
+ <link rel="stylesheet" href="/lca-app.css">
+</head>
+<body class="walker-mobile-page">
+ <main class="app walker-mobile">
+  <header class="walker-header">
+  </header>
+  <section class="balance" aria-labelledby="balance-label">
+   <div class="mobile-balance-heading">
+    <h1 id="balance-label">Saldo fictício</h1>
+    <div class="mobile-mode-options" role="group" aria-label="Modo do simulador">
+     <button id="mobile-mode-manual" type="button" aria-pressed="true" disabled>Manual</button>
+     <button id="mobile-mode-automatic" type="button" aria-pressed="false" disabled>Automático</button>
+    </div>
+   </div>
+   <strong id="balance-value" class="balance-value">—</strong>
+   <div class="balance-details">
+    <p><span>Resultado realizado</span><strong id="balance-result">—</strong></p>
+    <p><span id="position-label">Aplicado nas posições</span><strong id="balance-position">—</strong></p>
+    <p><span id="market-position-label">Valor de mercado</span><strong id="balance-market-position">—</strong></p>
+    <p><span>Resultado em aberto</span><strong id="balance-unrealized">—</strong></p>
+    <p id="pilot-available-row"><span>Disponível no piloto</span><strong id="pilot-available">—</strong></p>
+    <p hidden><span>Retiradas parciais líquidas</span><strong id="paper-withdrawals">—</strong></p>
+   </div>
+   <p id="balance-status" class="simulation" role="status" hidden></p>
+   <div class="mobile-mode-settings">
+    <select id="mobile-auto-size" aria-label="Porcentagem do saldo fictício por compra automática" hidden></select>
+    <p id="mobile-mode-status" class="simulation" role="status"></p>
+   </div>
+  </section>
+  <details id="guest-share" class="activity guest-share" hidden>
+   <summary>Compartilhar link</summary>
+   <label for="guest-share-url">Link do simulador para visitante</label>
+   <input id="guest-share-url" type="url" readonly>
+   <button id="guest-share-copy" type="button">Copiar link</button>
+   <p id="guest-share-status" class="simulation" role="status"></p>
+  </details>
+  <details class="activity walker-mobile-direct-panel" id="alerta-entrada" open>
+   <summary>Alerta na entrada</summary>
+   <p class="simulation">Avisa sobre vendas do criador nos primeiros 10 segundos. As entradas continuam normalmente.</p>
+   <form id="entry-alert-form">
+    <label><input type="checkbox" name="operating" disabled> Mostrar alerta na entrada</label>
+    <label for="entry-alert-threshold">Percentual mínimo da oferta vendida pelo criador</label>
+    <input id="entry-alert-threshold" type="number" name="threshold" min="0.1" max="100" step="0.1" required disabled>
+    <button type="submit" disabled>Salvar alerta</button>
+    <p class="simulation" id="entry-alert-setting-status" role="status"></p>
+   </form>
+  </details>
+  <section id="mobile-positions" class="activity mobile-positions" aria-label="Moedas do simulador">
+   <p id="mobile-trade-feedback" class="simulation" role="status" hidden></p>
+   <p id="mobile-positions-status" class="simulation" role="status" hidden></p>
+   <ul id="mobile-trades" class="trades" hidden></ul>
+  </section>
+ </main>
+ <script type="module" src="/walker-saldo.mjs"></script>
+</body>
+</html>

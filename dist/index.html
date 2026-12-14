@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="theme-color" content="#0c100d">
+ <meta name="apple-mobile-web-app-capable" content="yes">
+ <title>Live Coin Alert</title>
+ <link rel="manifest" href="/lca-app.webmanifest">
+ <link rel="apple-touch-icon" href="/lca-app-icon-192.png">
+ <link rel="icon" href="/lca-app-icon-192.png" type="image/png">
+ <link rel="stylesheet" href="/lca-app.css">
+</head>
+<body data-walker="previa">
+<main class="app">
+ <header class="walker-header">
+  <h1 class="walker-title">Live Coin Alert</h1>
+ </header>
+ <nav id="walker-nav" class="walker-nav" aria-label="Opções do Walker">
+  <a class="walker-mobile-link" href="/moedas">Moedas ativas</a>
+  <a class="walker-mobile-link" href="/resultados">Resultados</a>
+  <a class="walker-mobile-link" href="/historico-entradas">Histórico de entradas</a>
+  <a id="dev-wallets-link" class="walker-mobile-link" href="/carteiras-de-dev">Carteiras de dev <span id="dev-wallets-star" role="img" aria-label="Nova atividade de carteira" hidden>★</span></a>
+  <a class="walker-mobile-link" href="/alerta-de-lancamento">Alerta de lançamento <span id="new-creator-launch" class="positive" hidden>Novo</span></a>
+  <a class="walker-mobile-link" href="/devs-diamante">Devs Diamante</a>
+  <a class="walker-mobile-link" href="/inteligencia">Inteligência</a>
+  <a class="walker-mobile-link" href="/historico">Histórico</a>
+  <a class="walker-mobile-link" href="/simulador">Abrir simulador para celular</a>
+  <a class="walker-mobile-link" href="/simulador?modo=visita">Simulador para visitante</a>
+  <a class="walker-mobile-link" href="/carteira-do-dev">Dev da moeda</a>
+ </nav>
+ <section id="home-dev-launches" class="activity" aria-labelledby="home-dev-launches-title">
+  <header>
+   <h2 id="home-dev-launches-title">Lançamentos de devs</h2>
+   <a href="/alerta-de-lancamento">Ver todos os alertas</a>
+  </header>
+  <p id="home-dev-launches-status" class="simulation" role="status">Consultando lançamentos…</p>
+  <ul id="home-dev-launches-list" class="launch-alert-list"></ul>
+ </section>
+ <div class="simulator">
+  <p id="walker-monitor-status" class="simulation" role="status">Consultando o monitoramento…</p>
+  <section class="balance" aria-labelledby="balance-label">
+   <div class="mobile-balance-heading">
+    <h2 id="balance-label">Saldo fictício</h2>
+    <div class="mobile-mode-options" role="group" aria-label="Modo do simulador">
+     <button id="home-mode-manual" type="button" aria-pressed="true" disabled>Manual</button>
+     <button id="home-mode-automatic" type="button" aria-pressed="false" disabled>Automático</button>
+    </div>
+   </div>
+   <strong id="balance-value" class="balance-value">—</strong>
+   <div class="balance-details">
+    <p><span>Resultado realizado</span><strong id="balance-result">—</strong></p>
+    <p><span id="position-label">Aplicado nas posições</span><strong id="balance-position">—</strong></p>
+    <p><span id="market-position-label">Valor de mercado</span><strong id="balance-market-position">—</strong></p>
+    <p><span>Resultado em aberto</span><strong id="balance-unrealized">—</strong></p>
+    <p id="pilot-available-row" hidden><span>Disponível no piloto</span><strong id="pilot-available">—</strong></p>
+    <p hidden><span>Retiradas parciais líquidas</span><strong id="paper-withdrawals">—</strong></p>
+   </div>
+   <div class="mobile-mode-settings">
+    <select id="home-auto-size" aria-label="Porcentagem do saldo fictício por compra automática" hidden></select>
+    <p id="home-mode-status" class="simulation" role="status"></p>
+   </div>
+  </section>
+  <section class="activity" aria-labelledby="home-positions-title">
+   <header class="home-positions-header">
+    <h2 id="home-positions-title">Posições do simulador</h2>
+    <a class="walker-mobile-link" href="#manual">Compra e venda manual</a>
+   </header>
+   <p id="home-positions-status" class="simulation" role="status">Consultando posições…</p>
+   <ul id="home-positions" class="trades"></ul>
+  </section>
+  <section id="dna-pilot" class="activity" hidden aria-labelledby="dna-pilot-heading">
+   <h2 id="dna-pilot-heading">Piloto local do DNA</h2>
+   <form id="dna-pilot-form">
+    <label for="dna-wallet">Endereço público do trader</label>
+    <input id="dna-wallet" name="carteira" required minlength="32" maxlength="44" spellcheck="false" autocomplete="off">
+    <button type="submit">Acompanhar carteira</button>
+    <p id="dna-pilot-status" role="status"></p>
+   </form>
+   <p id="dna-pilot-mint" hidden>Mint identificado <code></code></p>
+   <p id="dna-pilot-decision" role="status"></p>
+   <p id="dna-pilot-history"></p>
+  </section>
+  <section class="control" aria-label="Controle do automático">
+   <button id="control-toggle" class="control-toggle" type="button" disabled><span class="control-dot" aria-hidden="true"></span><span id="control-label">AUTOMÁTICO · CONSULTANDO</span></button>
+   <p id="control-feedback" role="status"></p>
+   <button id="control-forget" class="forget" type="button" hidden>Esquecer PIN neste celular</button>
+  </section>
+  <section id="manual" class="activity manual-simulation" aria-labelledby="manual-simulation-title" tabindex="-1">
+   <h2 id="manual-simulation-title">Compra e venda manual</h2>
+   <p class="simulation">Saldo fictício. Use “Preparar compra” no cartão com sinal verde, confira o valor e confirme a compra aqui.</p>
+   <div class="manual-simulation-grid">
+    <form id="manual-buy">
+     <label for="manual-mint">Endereço do token na Solana</label>
+     <input id="manual-mint" name="mint" required minlength="32" maxlength="44" spellcheck="false" autocomplete="off">
+     <label for="manual-size">Valor em dólares</label>
+     <input id="manual-size" name="size" type="number" value="20" min="1" step="0.01" required>
+     <button type="submit" disabled>Comprar no simulador</button>
+    </form>
+    <form id="manual-sell">
+     <label for="manual-position">Posição aberta</label>
+     <select id="manual-position" required><option value="">Consultando posições…</option></select>
+     <button type="submit" disabled>Vender no simulador</button>
+    </form>
+   </div>
+   <p id="manual-feedback" role="status"></p>
+   <p id="feed-status" role="status"></p>
+  </section>
+ </div>
+ <section id="home-pump-watch" class="activity" aria-labelledby="home-pump-watch-title">
+  <h2 id="home-pump-watch-title">Pump.fun em observação</h2>
+  <p id="home-pump-watch-status" class="simulation" role="status">Consultando moedas…</p>
+  <p id="home-pump-bubblemaps-status" class="simulation" hidden></p>
+  <ul id="home-pump-watch-coins"></ul>
+  <p id="home-pump-cash-feedback" class="simulation" role="status"></p>
+ </section>
+</main>
+<dialog id="sell-dialog" aria-labelledby="sell-dialog-title" aria-describedby="sell-dialog-description">
+ <form id="sell-confirm">
+  <h2 id="sell-dialog-title">Confirmar venda simulada</h2>
+  <p id="sell-dialog-description"></p>
+  <div class="dialog-buttons">
+   <button id="sell-cancel" type="button" autofocus>Cancelar</button>
+   <button type="submit">Confirmar venda</button>
+  </div>
+ </form>
+</dialog>
+<dialog id="pin-dialog" aria-labelledby="pin-title">
+ <form id="pin-form">
+  <h2 id="pin-title">PIN do automático</h2>
+  <label for="pin-value">PIN de controle</label>
+  <input id="pin-value" type="password" required autocomplete="off">
+  <label class="remember"><input id="pin-remember" type="checkbox"> Salvar PIN neste celular</label>
+  <p id="pin-error" role="alert"></p>
+  <div class="dialog-buttons"><button id="pin-cancel" type="button">Cancelar</button><button id="pin-submit" type="submit">Confirmar</button></div>
+ </form>
+</dialog>
+<script type="module" src="/lca-app.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="theme-color" content="#0c100d">
+ <title>Carteiras de dev · Walker</title>
+ <link rel="icon" href="/lca-app-icon-192.png" type="image/png">
+ <link rel="stylesheet" href="/lca-app.css">
+</head>
+<body>
+<main class="app dev-wallets-page">
+ <header>
+  <a class="walker-mobile-link" href="/">Voltar ao Live Coin Alert</a>
+  <h1 class="walker-title">Carteiras de dev</h1>
+ </header>
+ <section id="walker-wallets" class="activity" aria-label="Carteiras de dev">
+  <p id="watched-wallet-status" role="status"></p>
+  <div id="watched-wallet-list">
+   <div class="wallet-blocks">
+    <section class="wallet-block" data-wallet-block="1" data-color="blue" aria-labelledby="wallet-block-1-title">
+     <header><h3 id="wallet-block-1-title">Diamantes</h3><label>Cor do grupo Diamantes <select data-block-color></select></label></header>
+     <p>Carteiras ativas com pelo menos 3 lançamentos e mais de 10% de migração aparecem primeiro, em ordem de taxa. Fonte: PumpData.</p>
+     <ul data-wallet-list></ul>
+    </section>
+   </div>
+   <section class="wallet-block creator-launches" aria-labelledby="walker-creators-title">
+    <h3 id="walker-creators-title">Devs acompanhados</h3>
+    <h4 id="carteiras-de-lancamento">Carteiras com alertas de lançamento</h4>
+    <a href="/alerta-de-lancamento">Ver todos os alertas de lançamento</a>
+    <ul id="creator-launch-watches" aria-labelledby="carteiras-de-lancamento"></ul>
+   </section>
+  </div>
+ </section>
+</main>
+<script type="module" src="/walker-carteiras.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="theme-color" content="#0c100d">
+ <title>Inteligência · Walker</title>
+ <link rel="icon" href="/lca-app-icon-192.png" type="image/png">
+ <link rel="stylesheet" href="/lca-app.css">
+ <link rel="stylesheet" href="/devs-diamante.css">
+ <script type="module" src="/varreduras.mjs"></script>
+</head>
+<body>
+ <main class="diamond-page">
+  <header class="diamond-intro">
+   <a class="diamond-back" href="/#walker-nav">Voltar ao Walker</a>
+   <h1>Centro de Inteligência</h1>
+   <p>Fontes de referência para pesquisar devs e moedas na Solana.</p>
+   <div class="diamond-links">
+    <a href="https://j7tracker.io/" target="_blank" rel="noopener noreferrer">J7 Tracker · consulta manual</a>
+   </div>
+  </header>
+
+  <nav class="diamond-nav" aria-label="Pesquisa do Walker">
+   <a href="/devs-diamante">Devs Diamante</a>
+   <a href="/inteligencia" aria-current="page">Inteligência</a>
+   <a href="/historico">Histórico</a>
+  </nav>
+
+  <p id="diamond-approval-feedback" class="diamond-note" role="status"></p>
+
+  <section class="diamond-section" aria-labelledby="varredura-title">
+   <h2 id="varredura-title">Última varredura</h2>
+   <p id="scan-message" class="diamond-note" role="status">Consultando a última varredura…</p>
+   <div id="scan-latest"></div>
+  </section>
+
+  <section class="diamond-section" aria-labelledby="recent-developers-title">
+   <h2 id="recent-developers-title">Devs encontrados recentemente</h2>
+   <p id="recent-developers-message" class="diamond-note" role="status">Consultando as carteiras criadoras…</p>
+   <ul id="recent-developers" class="scan-records"></ul>
+  </section>
+
+  <section class="diamond-section" aria-labelledby="scan-findings-title">
+   <h2 id="scan-findings-title">Achados da pesquisa</h2>
+   <p id="scan-findings-message" class="diamond-note" role="status">Consultando os achados registrados…</p>
+   <ul id="scan-findings" class="scan-records"></ul>
+  </section>
+
+  <section class="diamond-section" aria-labelledby="pump-watch-title">
+   <h2 id="pump-watch-title">Pump.fun em observação</h2>
+   <p class="diamond-note">Migrações com pelo menos US$ 10 mil em liquidez e compras e vendas nos últimos cinco minutos.</p>
+   <p id="pump-watch-message" class="diamond-note" role="status">Consultando o PumpSwap…</p>
+   <ul id="pump-watch" class="scan-records"></ul>
+  </section>
+
+  <details class="diamond-details diamond-section">
+   <summary>Fontes fora da varredura automática</summary>
+   <ul class="scan-source-links">
+    <li><a href="https://gmgn.ai/discover?chain=sol&amp;tab=top_dev" target="_blank" rel="noopener noreferrer">GMGN · ranking Top Dev</a><span class="diamond-note">Consulta manual do ranking de desenvolvedores.</span></li>
+    <li><a href="https://devscan.org/dev/" target="_blank" rel="noopener noreferrer">DevScan</a><span class="diamond-note">Consulta de carteira pela página.</span></li>
+    <li><a href="https://www.blockoshi.com/devs?chain=solana" target="_blank" rel="noopener noreferrer">Blockoshi</a><span class="diamond-note">Consulta de ranking pela página.</span></li>
+    <li><a href="https://pumpdata.fun/stats" target="_blank" rel="noopener noreferrer">Ranking diário de criadores da Pump.fun</a><span class="diamond-note">Triagem por volume das moedas e graduações.</span></li>
+   </ul>
+  </details>
+
+  <details class="diamond-details diamond-section">
+   <summary>Exemplos de origem de tokens</summary>
+   <ul class="diamond-grid scan-examples">
+    <li class="diamond-card">
+     <h3>TRUMP</h3>
+     <p>CIC Digital LLC consta como emissora. O Solscan registra a conta Squad Vault “Project” como criadora do token.</p>
+     <div class="diamond-links">
+      <a href="https://solscan.io/token/6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN" target="_blank" rel="noopener noreferrer">TRUMP no Solscan</a>
+     </div>
+    </li>
+    <li class="diamond-card">
+     <h3>MELANIA</h3>
+     <p>Hayden Davis declarou que participou do lançamento. O Solscan registra melania-liquidity1.sns como conta criadora.</p>
+     <div class="diamond-links">
+      <a href="https://solscan.io/token/FUAfBo2jgks6gB4Z4LfZkqSZgzNucisEHqnNebaRxM1P" target="_blank" rel="noopener noreferrer">MELANIA no Solscan</a>
+     </div>
+    </li>
+    <li class="diamond-card">
+     <h3>BARRON</h3>
+     <p>Para o token de endereço Fgr6Ze…2cpump, o Solscan registra a conta 54u7Wz…UY3mnH. Identidade do responsável sem confirmação.</p>
+     <div class="diamond-links">
+      <a href="https://solscan.io/token/Fgr6ZejzV1nguSdkt3ugh5AdzucdHPaMsR2dCF2cpump" target="_blank" rel="noopener noreferrer">Ver este BARRON no Solscan</a>
+     </div>
+    </li>
+   </ul>
+   <div class="diamond-links scan-examples">
+    <a href="https://ir.meteora.ag/assets/Meteora_Annual_Token_Holder_Report_2025.pdf#page=28" target="_blank" rel="noopener noreferrer">Relatório da Meteora</a>
+   </div>
+  </details>
+ </main>
+</body>
+</html>

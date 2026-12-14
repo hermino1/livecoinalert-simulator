@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="theme-color" content="#0c100d">
+ <title>Devs Diamante · Walker</title>
+ <link rel="icon" href="/lca-app-icon-192.png" type="image/png">
+ <link rel="stylesheet" href="/lca-app.css">
+ <link rel="stylesheet" href="/devs-diamante.css">
+ <script type="module" src="/devs-diamante.mjs"></script>
+</head>
+<body>
+ <main class="diamond-page">
+  <header class="diamond-intro">
+   <a class="diamond-back" href="/#walker-nav">Voltar ao Walker</a>
+   <h1>Devs Diamante</h1>
+   <p id="diamond-review" hidden>Última varredura em <time></time> · Nova York</p>
+  </header>
+
+  <nav class="diamond-nav" aria-label="Pesquisa Diamante">
+   <a href="#aprovados">Aprovados</a>
+   <a href="#melhores-devs">Melhores devs</a>
+   <a href="#devs-frequentes">Devs frequentes</a>
+   <a href="#moedas-em-ascensao">Moedas em ascensão</a>
+   <a href="#checagem-das-fontes">Checagem das fontes</a>
+   <a href="/inteligencia">Inteligência</a>
+   <a href="/historico">Histórico</a>
+  </nav>
+
+  <section id="walker-wallet-registration" class="diamond-section" aria-labelledby="walker-wallets-title">
+   <h2 id="walker-wallets-title">Carteiras cadastradas</h2>
+   <form id="watched-wallet-form">
+    <label for="watched-wallet-input">Endereços públicos da Solana</label>
+    <p id="watched-wallet-help" class="simulation">Cole um endereço por linha.</p>
+    <textarea id="watched-wallet-input" rows="4" aria-describedby="watched-wallet-help" spellcheck="false" required></textarea>
+    <button type="submit">Adicionar carteiras</button>
+   </form>
+   <p id="watched-wallet-status" role="status"></p>
+  </section>
+
+  <section class="diamond-section" id="aprovados" aria-labelledby="aprovados-title">
+   <h2 id="aprovados-title">Aprovados</h2>
+   <p id="diamond-approved-status" class="diamond-note" role="status">Consultando aprovações…</p>
+   <ul id="diamond-approved-list" class="diamond-grid"></ul>
+  </section>
+
+  <section class="diamond-section" id="melhores-devs" aria-labelledby="melhores-title">
+   <h2 id="melhores-title">Melhores devs</h2>
+   <p class="diamond-note">Carteiras em observação com lançamentos de destaque. A aprovação como Diamante depende do histórico, da liquidez e da distribuição da oferta.</p>
+
+  </section>
+
+  <section class="diamond-section" id="devs-frequentes" aria-labelledby="frequentes-title">
+   <h2 id="frequentes-title">Devs frequentes</h2>
+   <p class="diamond-note">Pelo menos um lançamento verificado em cada bloco de 30 dias. Abaixo de cada carteira, veja as datas verificadas.</p>
+
+  </section>
+
+  <section class="diamond-section" id="moedas-em-ascensao" aria-labelledby="ascensao-title">
+   <h2 id="ascensao-title">Moedas em ascensão</h2>
+   <p class="diamond-note">Agenda de pesquisa na Solana · horários de Nova York.</p>
+
+  </section>
+  <section class="diamond-section" id="checagem-das-fontes" aria-labelledby="checagem-title">
+   <h2 id="checagem-title">Checagem das fontes</h2>
+   <p class="diamond-note" id="diamond-scan-status" role="status">Carregando a última varredura…</p>
+   <div id="diamond-scan-sources"></div>
+   <p class="diamond-links"><a href="/historico">Ver links e histórico das varreduras</a></p>
+  </section>
+ </main>
+</body>
+</html>
