@@ -2,7 +2,7 @@ import {activeSimulatorPositions,renderPositions,requestBuyPosition,requestClose
 import {mountServerPaperAutomatic} from '/walker-paper-automatic.mjs';
 import {showBalance} from '/walker-balance.mjs';
 import {descreverMotivoPiloto} from '/diamantes-piloto-ui.mjs';
-import {hasPumpPurchaseSignal,placePumpCashFeedback,renderHomePositions,updatePumpPositions} from '/walker-inicio.mjs';
+import {placePumpCashFeedback,renderHomePositions,updatePumpPositions} from '/walker-inicio.mjs';
 
 const by = id => document.getElementById(id);
 const percent = new Intl.NumberFormat('pt-BR', {style: 'percent', maximumFractionDigits: 2, signDisplay: 'exceptZero'});
@@ -61,9 +61,7 @@ function updateSell() {
 
 function updateBuy() {
  if (!manualBuy) return;
- const mint = by('manual-mint').value.trim();
- const hasSignal = hasPumpPurchaseSignal(mint);
- manualBuy.querySelector('button').disabled = closingPosition || !hasSignal;
+ manualBuy.querySelector('button').disabled = closingPosition;
 }
 
 async function runManual(action,pending,success,feedback = by('manual-feedback')) {
@@ -106,17 +104,11 @@ if (manualBuy && manualSell) {
   by('manual-feedback').textContent = '';
   updateBuy();
  });
- document.addEventListener('walker-purchase-signals',updateBuy);
  updateBuy();
  by('home-pump-watch-coins').addEventListener('click',event=>{
   const button = event.target.closest('button[data-pump-buy]');
   if (!button || button.disabled || button.hidden) return;
   const {pumpBuy:mint,pumpBuyName:name} = button.dataset;
-  if (!hasPumpPurchaseSignal(mint)) {
-   placePumpCashFeedback(mint);
-   pumpCashFeedback.textContent = 'O sinal dessa moeda venceu. Aguarde uma nova luz verde.';
-   return;
-  }
   placePumpCashFeedback(mint);
   buyManual(mint,pumpCashFeedback,name);
  });
@@ -158,13 +150,9 @@ if (manualBuy && manualSell) {
  });
  function buyManual(mint,feedback,name) {
   if (closingPosition || !by('manual-size').reportValidity()) return;
-  if (!hasPumpPurchaseSignal(mint)) {
-   feedback.textContent = 'Aguarde um sinal de compra válido do Radar.';
-   return;
-  }
   const sizeUsd = by('manual-size').valueAsNumber;
   if (!enteredRequest || enteredRequest.mint!==mint || enteredRequest.sizeUsd!==sizeUsd) {
-   enteredRequest = {mint,sizeUsd,requestId:crypto.randomUUID()};
+   enteredRequest = {mint,sizeUsd,manualPanel:true,requestId:crypto.randomUUID()};
   }
   void runManual(async()=>{
    const data = await requestBuyPosition(enteredRequest);

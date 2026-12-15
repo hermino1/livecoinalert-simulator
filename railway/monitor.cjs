@@ -2408,8 +2408,9 @@ async function manualBuy(body,send,automaticGuard) {
   ? send(200,tradesWithPositionValues()) : send(409,{erro:'Esse pedido já foi usado em outra compra.'});
  const prior = replay();
  if (prior) return replayResult(prior);
- const approved = pumpPurchaseSignal(mint);
- if (!approved) return send(409,{erro:'A compra fictícia exige um sinal de compra válido do Radar.'});
+ const directManual = !automaticGuard && body.manualPanel === true;
+ const approved = directManual ? null : pumpPurchaseSignal(mint);
+ if (!directManual && !approved) return send(409,{erro:'A compra fictícia exige um sinal de compra válido do Radar.'});
  const open = db.prepare('SELECT 1 FROM positions WHERE mint=? AND closed_at IS NULL LIMIT 1');
  const conflict = () => open.get(mint) ? 'Já existe uma posição aberta nesse token.'
   : !(summary().availableUsd>=sizeUsd) ? 'Saldo fictício insuficiente.' : null;
@@ -2418,9 +2419,10 @@ async function manualBuy(body,send,automaticGuard) {
  let pair, decimals, bought, sold, price, creatorEntrySnapshot;
  try {
   const [market,supply] = await Promise.all([fetchPairs([mint]),rpc('getTokenSupply',[mint,{commitment:'finalized'}])]);
-  pair = market.pairs.find(row=>row.chainId==='solana' && row.baseToken?.address===mint &&
-   row.pairAddress===approved.pair && row.dexId==='pumpswap' &&
-   addressValid(row.pairAddress) && Number.isFinite(Number(row.priceUsd)) && Number(row.priceUsd)>0 && Number(row.liquidity?.usd)>=PAPER_MIN_LIQUIDITY_USD);
+  pair = market.pairs.filter(row=>row.chainId==='solana' && row.baseToken?.address===mint &&
+   (directManual || row.pairAddress===approved.pair) && row.dexId==='pumpswap' &&
+   addressValid(row.pairAddress) && Number.isFinite(Number(row.priceUsd)) && Number(row.priceUsd)>0 && Number(row.liquidity?.usd)>=PAPER_MIN_LIQUIDITY_USD)
+   .sort((a,b)=>Number(b.liquidity.usd)-Number(a.liquidity.usd))[0];
   decimals = supply?.value?.decimals;
   if (!pair || !Number.isInteger(decimals) || decimals<0 || decimals>255) throw Error('indisponível');
   bought = await diamondQuote(USDC,mint,String(Math.round(sizeUsd*1_000_000)));
@@ -2441,7 +2443,7 @@ async function manualBuy(body,send,automaticGuard) {
    db.exec('ROLLBACK');
    return send(409,{erro:'O automático foi pausado ou já há uma posição aberta.'});
   }
-  if (!duplicate && pumpPurchaseSignal(mint)?.pair!==approved.pair) {
+  if (!duplicate && !directManual && pumpPurchaseSignal(mint)?.pair!==approved.pair) {
    db.exec('ROLLBACK');
    return send(409,{erro:'O sinal de compra expirou. Aguarde uma nova análise.'});
   }

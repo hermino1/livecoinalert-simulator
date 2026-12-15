@@ -262,7 +262,7 @@ function renderPumpCash() {
   const validSize = manualSize?.validity.valid && Number.isFinite(manualSize.valueAsNumber);
   buy.textContent = validSize ? 'Comprar ' + buyCurrency.format(manualSize.valueAsNumber) : 'Comprar';
   buy.setAttribute('aria-label',buy.textContent + ' de ' + actions.dataset.coinName + ' no simulador');
-  buy.disabled = cashBusy || !approved || !validSize;
+  buy.disabled = cashBusy || !validSize;
   const existing = new Map(Array.from(actions.querySelectorAll('[data-position-id]'), button => [button.dataset.positionId, button]));
   for (const [index, trade] of matches.entries()) {
    const button = existing.get(trade.id) ?? document.createElement('button');
@@ -284,8 +284,8 @@ function renderPumpCash() {
 
 function matchLabel(hasPosition,approved,busy) {
  if (hasPosition) return 'Posição já aberta no simulador';
- if (!approved) return 'Em observação · aguardando sinal de compra';
- return busy ? 'Sinal válido · aguardando atualização do simulador' : 'Compra liberada no simulador';
+ if (!approved) return 'Radar em observação · sem sinal verde';
+ return busy ? 'Sinal válido · aguardando atualização do simulador' : 'Radar com sinal verde';
 }
 
 function renderPumpCoins(coins) {

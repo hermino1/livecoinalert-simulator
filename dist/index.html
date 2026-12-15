@@ -88,14 +88,14 @@
   </section>
   <section id="manual" class="activity manual-simulation" aria-labelledby="manual-simulation-title" tabindex="-1">
    <h2 id="manual-simulation-title">Compra e venda manual</h2>
-   <p class="simulation">Saldo fictício. Defina o valor abaixo. Com sinal verde, um toque em “Comprar” no cartão executa a compra simulada.</p>
+   <p class="simulation">Escolha o valor em dólares e compre pelo cartão ou informe o endereço do token aqui. A compra usa saldo fictício e não exige sinal verde.</p>
    <div class="manual-simulation-grid">
     <form id="manual-buy">
      <label for="manual-mint">Endereço do token na Solana</label>
      <input id="manual-mint" name="mint" required minlength="32" maxlength="44" spellcheck="false" autocomplete="off">
      <label for="manual-size">Valor em dólares</label>
      <input id="manual-size" name="size" type="number" value="20" min="1" step="0.01" required>
-     <button type="submit" disabled>Comprar no simulador</button>
+     <button type="submit">Comprar no simulador</button>
     </form>
     <form id="manual-sell">
      <label for="manual-position">Posição aberta</label>
