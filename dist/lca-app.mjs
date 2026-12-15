@@ -26,7 +26,6 @@ let eligiblePositions = [];
 let positionsAvailable = false;
 let availableUsd = 0;
 let enteredRequest;
-let preparedPumpMint;
 let pendingSale;
 
 function showTrades(data) {
@@ -65,10 +64,6 @@ function updateBuy() {
  const mint = by('manual-mint').value.trim();
  const hasSignal = hasPumpPurchaseSignal(mint);
  manualBuy.querySelector('button').disabled = closingPosition || !hasSignal;
- if (!closingPosition && preparedPumpMint && preparedPumpMint === mint && !hasSignal) {
-  by('manual-feedback').textContent = 'O sinal dessa moeda venceu. Aguarde uma nova luz verde no Radar.';
-  preparedPumpMint = undefined;
- }
 }
 
 async function runManual(action,pending,success,feedback = by('manual-feedback')) {
@@ -108,10 +103,7 @@ function sellFromPump(id,coinName) {
 
 if (manualBuy && manualSell) {
  by('manual-mint').addEventListener('input',()=>{
-  if (preparedPumpMint) {
-   preparedPumpMint = undefined;
-   by('manual-feedback').textContent = '';
-  }
+  by('manual-feedback').textContent = '';
   updateBuy();
  });
  document.addEventListener('walker-purchase-signals',updateBuy);
@@ -125,13 +117,8 @@ if (manualBuy && manualSell) {
    pumpCashFeedback.textContent = 'O sinal dessa moeda venceu. Aguarde uma nova luz verde.';
    return;
   }
-  by('manual-mint').value = mint;
-  preparedPumpMint = mint;
-  updateBuy();
-  by('manual-feedback').textContent = name + ' selecionada. Confira o valor e toque em Comprar no simulador.';
-  const manual = by('manual');
-  manual.scrollIntoView({block:'start'});
-  manualBuy.querySelector('button').focus({preventScroll:true});
+  placePumpCashFeedback(mint);
+  buyManual(mint,pumpCashFeedback,name);
  });
  by('sell-cancel').addEventListener('click',()=>sellDialog.close());
  sellDialog.addEventListener('close',()=>{
@@ -167,11 +154,14 @@ if (manualBuy && manualSell) {
  manualPosition.addEventListener('change',updateSell);
  manualBuy.addEventListener('submit',event=>{
   event.preventDefault();
-  if (!hasPumpPurchaseSignal(by('manual-mint').value.trim())) {
-   by('manual-feedback').textContent = 'Aguarde um sinal de compra válido do Radar.';
+  buyManual(by('manual-mint').value.trim(),by('manual-feedback'));
+ });
+ function buyManual(mint,feedback,name) {
+  if (closingPosition || !by('manual-size').reportValidity()) return;
+  if (!hasPumpPurchaseSignal(mint)) {
+   feedback.textContent = 'Aguarde um sinal de compra válido do Radar.';
    return;
   }
-  const mint = by('manual-mint').value.trim();
   const sizeUsd = by('manual-size').valueAsNumber;
   if (!enteredRequest || enteredRequest.mint!==mint || enteredRequest.sizeUsd!==sizeUsd) {
    enteredRequest = {mint,sizeUsd,requestId:crypto.randomUUID()};
@@ -179,10 +169,9 @@ if (manualBuy && manualSell) {
   void runManual(async()=>{
    const data = await requestBuyPosition(enteredRequest);
    enteredRequest = undefined;
-   preparedPumpMint = undefined;
    return data;
-  },'Buscando cotação…','Compra simulada registrada.');
- });
+  },'Buscando cotação…',name ? 'Compra simulada de '+name+' registrada.' : 'Compra simulada registrada.',feedback);
+ }
  manualSell.addEventListener('submit',event=>{
   event.preventDefault();
   confirmSell(manualPosition.value);

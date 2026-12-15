@@ -246,6 +246,10 @@ function updatePumpPurchaseSignals() {
  if (Number.isFinite(nextExpiry)) signalExpiryTimer = setTimeout(updatePumpPurchaseSignals,nextExpiry-Date.now()+20);
 }
 
+const manualSize = document.getElementById('manual-size');
+const buyCurrency = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'USD'});
+manualSize?.addEventListener('input',renderPumpCash);
+
 function renderPumpCash() {
  for (const [mint, actions] of pumpActions) {
   const matches = pumpPositions.filter(trade => trade.mint === mint && typeof trade.id === 'string');
@@ -255,7 +259,10 @@ function renderPumpCash() {
   indicator.classList.toggle('approved',approved);
   indicator.textContent = matchLabel(matches.length,approved,cashBusy);
   buy.hidden = matches.length > 0;
-  buy.disabled = cashBusy || !approved;
+  const validSize = manualSize?.validity.valid && Number.isFinite(manualSize.valueAsNumber);
+  buy.textContent = validSize ? 'Comprar ' + buyCurrency.format(manualSize.valueAsNumber) : 'Comprar';
+  buy.setAttribute('aria-label',buy.textContent + ' de ' + actions.dataset.coinName + ' no simulador');
+  buy.disabled = cashBusy || !approved || !validSize;
   const existing = new Map(Array.from(actions.querySelectorAll('[data-position-id]'), button => [button.dataset.positionId, button]));
   for (const [index, trade] of matches.entries()) {
    const button = existing.get(trade.id) ?? document.createElement('button');
@@ -312,8 +319,6 @@ function renderPumpCoins(coins) {
   buy.disabled = true;
   buy.dataset.pumpBuy = coin.mint;
   buy.dataset.pumpBuyName = actions.dataset.coinName;
-  buy.textContent = 'Preparar compra';
-  buy.setAttribute('aria-label','Preparar compra de ' + actions.dataset.coinName + ' no simulador');
   actions.append(buy);
   pumpActions.set(coin.mint,actions);
   const indicator = document.createElement('p');
