@@ -1,6 +1,6 @@
 # Situação do analisador da prévia
 
-Atualizado em: 22/12/2026 10:33 (Nova York)
+Atualizado em: 22/12/2026 10:35 (Nova York)
 
 ## O que está rodando
 
@@ -29,6 +29,7 @@ Atualizado em: 22/12/2026 10:33 (Nova York)
 - O pedido com limites fracionários (`memoryGB: 0.5`, `vCPUs: 0.25`) retornou `INVALID_ARGUMENT`.
 - A criação mínima do serviço novo funcionou quando a origem foi conectada diretamente, sem o campo `limits`.
 - O primeiro ciclo com navegador isolado caiu ao cancelar um download depois do fechamento do contexto: `download.cancel: Target page, context or browser has been closed`. O listener foi removido; `acceptDownloads: false` continua impedindo downloads.
+- A lista só era persistida depois de terminar todos os sites; agora as moedas são salvas imediatamente como `Sem nota` e cada resultado é persistido separadamente.
 
 ## Próximo passo
 
