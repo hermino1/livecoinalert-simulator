@@ -1,7 +1,9 @@
-# Migração prévia — 22/12/2026
+# Situação — migração prévia 22/12/2026
 
-Projeto `lca-previa`, ambiente `preview`, serviço `lca-analisador-moedas-preview`. Origem GitHub isolada. Volume `/data` 100 MB e origem estão em configuração pendente, sem deploy.
+Projeto Railway `lca-previa`, ambiente `preview`, serviço `lca-analisador-moedas-preview`, origem GitHub branch `lca-previa-migracao-20261222`. Volume 100 MB em /data: live. Backup restaurado com 23 moedas, 7 posições abertas, 22 observações; SHA256 idêntico antes/depois do reinício exclusivo do serviço novo: 367d2f9818b9ee3f197be52ca292db99b05c865945f7e854c4de3aede1d35c80. Snapshot da API, não inclui HTML bruto. 
 
-Backup externo privado validado: 23 moedas, 7 posições abertas, 22 observações (API, sem snapshots HTML). Não armazenado no repositório público. Código de restauração autenticada, atomicidade e verificação do volume; inicialização pausada por padrão; novas entradas fictícias só verdes quando ativo.
+Prévia Sites v68 aponta exclusivamente para novo serviço. Chave secreta armazenada no Railway e Sites; não divulgada. Teste de página: 25 moedas, 7 abertas; clique na nota mostra explicação.
 
-Bloqueio: limite rígido Railway documentado no workspace compartilhado, não no projeto. Não alterar esse limite nem ativar o serviço até resolver o teto autorizado de US$5. Próximo: configurar SITE_SCORE_TOKEN no novo serviço, deploy isolado, restauração e teste de reinício, congelar compras antigas sem apagar dados, apontar prévia e implementar regra de nota nova. Último erro paper-test relatado pelo proprietário: environment configuration is too large. Nenhuma alteração nesse ambiente.
+Serviço legado paper-test não possui endpoint de pausa de compras; não aplicar deploy nem alterar esse ambiente. Novo analisador ativo, novas compras bloqueadas por PURCHASES_ENABLED=false, regra verde estrita já no código. Não há dinheiro real. Saídas normais da carteira fictícia continuam; não misturar com simulador principal.
+
+Nota V3: teste de ação com resultado verificável, documentação/entregas, contrato, X público recente, sem API paga. Se bloqueado ou teste indisponível: sem nota. Guardar antiga, pontos, frase, versão. Backfill sequencial de até 4 por ciclo, 60 testes/dia. Métrica inicial 174,8 MB e CPU 0,00152, estimativa compute+volume US$1,80/mês, tráfego adicional; observar e pausar serviço novo se exceder US$5. Em andamento: reavaliação das moedas restantes e conferência de consumo, compra somente após pausa do legado. Nenhuma alteração em Helius, robô, coletor, devs, produção ou paper-test.
