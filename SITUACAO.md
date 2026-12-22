@@ -1,6 +1,6 @@
 # Situação do analisador da prévia
 
-Atualizado em: 22/12/2026 10:31 (Nova York)
+Atualizado em: 22/12/2026 10:33 (Nova York)
 
 ## O que está rodando
 
@@ -28,7 +28,7 @@ Atualizado em: 22/12/2026 10:31 (Nova York)
 - O serviço antigo `lca-analisador-moedas` existe no projeto, mas não possui instância no `paper-test`.
 - O pedido com limites fracionários (`memoryGB: 0.5`, `vCPUs: 0.25`) retornou `INVALID_ARGUMENT`.
 - A criação mínima do serviço novo funcionou quando a origem foi conectada diretamente, sem o campo `limits`.
-- O primeiro ciclo com navegador isolado caiu ao cancelar um download depois do fechamento do contexto: `download.cancel: Target page, context or browser has been closed`. O cancelamento agora ignora apenas esse encerramento tardio.
+- O primeiro ciclo com navegador isolado caiu ao cancelar um download depois do fechamento do contexto: `download.cancel: Target page, context or browser has been closed`. O listener foi removido; `acceptDownloads: false` continua impedindo downloads.
 
 ## Próximo passo
 
