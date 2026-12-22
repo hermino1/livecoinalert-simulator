@@ -1,10 +1,7 @@
-FROM node:24-bookworm-slim
+FROM mcr.microsoft.com/playwright:v1.50.1-noble
 WORKDIR /app
 COPY package.json ./
-COPY server ./server
-COPY railway ./railway
-COPY migrations ./migrations
-COPY dist ./dist
-RUN npm run build
-ENV NODE_ENV=production
-CMD ["node", "server/start.mjs"]
+RUN npm install --omit=dev
+COPY . .
+ENV PORT=8080 DATA_DIR=/data
+CMD ["node","service.mjs"]

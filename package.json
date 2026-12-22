@@ -1,11 +1,1 @@
-{
-  "name": "livecoinalert-simulator",
-  "version": "1.0.0",
-  "private": true,
-  "engines": { "node": ">=24" },
-  "scripts": {
-    "build": "node server/build.mjs",
-    "prestart": "npm run build",
-    "start": "node server/start.mjs"
-  }
-}
+{"name":"lca-site-score-preview","private":true,"type":"module","scripts":{"start":"node service.mjs","test":"node --test scorer.test.mjs"},"dependencies":{"playwright":"1.50.1"}}
