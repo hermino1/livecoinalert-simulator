@@ -1,6 +1,6 @@
 # Situação do analisador da prévia
 
-Atualizado em: 22/12/2026 10:42 (Nova York)
+Atualizado em: 22/12/2026 10:44 (Nova York)
 
 ## O que está rodando
 
@@ -19,8 +19,9 @@ Atualizado em: 22/12/2026 10:42 (Nova York)
 
 ## Dados
 
-- Persistência: volume `lca-analisador-moedas-preview-data` montado em `/data`.
-- Arquivo: `/data/site-scores.json`.
+- Persistência solicitada: volume em `/data`.
+- Situação atual: o Railway respondeu duas vezes que criou o volume, mas a leitura do ambiente continua retornando `volumeMounts: []` e nenhuma entrada em `volumes`.
+- Arquivo em uso: `/data/site-scores.json`; enquanto o mount não for confirmado, ele é efêmero e pode zerar em redeploy.
 - Contém moedas, notas, histórico de market cap, observações e operações fictícias.
 
 ## Último erro
@@ -32,8 +33,9 @@ Atualizado em: 22/12/2026 10:42 (Nova York)
 - A lista só era persistida depois de terminar todos os sites; agora as moedas são salvas imediatamente como `Sem nota` e cada resultado é persistido separadamente.
 - A primeira publicação respondeu 404 na rota do analisador porque o build usa `server/preview-read.mjs`, não `server/worker.mjs`. A rota foi adicionada ao worker realmente implantado.
 - `Site`, `Perfil pago` e presença de `X` agora são gravados na entrada do perfil, antes da busca do par; tokens sem par não perdem mais esses dados.
+- Último erro de infraestrutura: criação do volume retornou sucesso, porém o recurso não aparece no ambiente após leitura. As três tentativas de implantação terminaram; não haverá nova tentativa automática.
 
 ## Próximo passo
 
-- Redeployar a correção do navegador isolado.
-- Verificar a API, as moedas e o simulador na página antes de declarar publicação.
+- Criar e anexar manualmente um volume ao serviço `lca-analisador-moedas-preview`, mount path `/data`, no ambiente `paper-test`.
+- Evitar redeploy até o volume existir, para preservar o teste fictício atual.
