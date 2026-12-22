@@ -1,6 +1,6 @@
 # Situação do analisador da prévia
 
-Atualizado em: 22/12/2026 10:25 (Nova York)
+Atualizado em: 22/12/2026 10:31 (Nova York)
 
 ## O que está rodando
 
@@ -28,9 +28,9 @@ Atualizado em: 22/12/2026 10:25 (Nova York)
 - O serviço antigo `lca-analisador-moedas` existe no projeto, mas não possui instância no `paper-test`.
 - O pedido com limites fracionários (`memoryGB: 0.5`, `vCPUs: 0.25`) retornou `INVALID_ARGUMENT`.
 - A criação mínima do serviço novo funcionou quando a origem foi conectada diretamente, sem o campo `limits`.
+- O primeiro ciclo com navegador isolado caiu ao cancelar um download depois do fechamento do contexto: `download.cancel: Target page, context or browser has been closed`. O cancelamento agora ignora apenas esse encerramento tardio.
 
 ## Próximo passo
 
-- Confirmar o redeploy com volume e variáveis.
-- Criar domínio do serviço e ligar a prévia.
-- Verificar moedas na página antes de declarar publicação.
+- Redeployar a correção do navegador isolado.
+- Verificar a API, as moedas e o simulador na página antes de declarar publicação.
