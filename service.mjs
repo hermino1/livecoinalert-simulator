@@ -31,7 +31,8 @@ function simulate(rows,now){
   const obs=sim.observed[r.mint]||={mint:r.mint,name:r.name,enteredAt:r.enteredAt||now,entryPrice,entryMarketCap:r.entryMarketCap??mc,ruleVersion:SIM_RULE};
   obs.currentPrice=price;obs.currentMarketCap=mc;obs.multiple=price/obs.entryPrice;obs.score=r.siteScore;obs.light=gate.light;obs.passedFilter=gate.passed;
   if(now-obs.enteredAt>=300000&&obs.price5m==null)obs.price5m=price;
-  if(process.env.PURCHASES_ENABLED==='true'&&gate.passed&&Number(r.enteredAt)>=Number(book.activatedAt)&&!sim.trades.some(x=>x.mint===r.mint)&&!book.missed.some(x=>x.mint===r.mint)&&open.length<30){
+  const purchasesActivatedAt=Math.max(Number(book.activatedAt)||0,Number(process.env.PURCHASES_ACTIVATED_AT)||0);
+  if(process.env.PURCHASES_ENABLED==='true'&&gate.passed&&Number(r.enteredAt)>=purchasesActivatedAt&&!sim.trades.some(x=>x.mint===r.mint)&&!book.missed.some(x=>x.mint===r.mint)&&open.length<30){
    if(book.cash<10){book.missed.push({mint:r.mint,name:r.name,passedAt:now,enteredAt:r.enteredAt||now,entryPrice,price5m:obs.price5m??null,reason:'passou, mas sem saldo'});r.passedWithoutBalance=true;continue}
    const executionPrice=entryPrice*1.0125,units=(10*.997)/executionPrice,t={mint:r.mint,name:r.name,boughtAt:r.enteredAt||now,qualifiedAt:now,score:r.siteScore,light:gate.light,marketCap:r.entryMarketCap??mc,marketPrice:entryPrice,entryPrice:executionPrice,price5m:obs.price5m??null,entryLiquidity:Number(r.liquidity),invested:10,units,status:'open',ruleVersion:SIM_RULE,ruleLabel:'regra nova',result:0,exitReason:null,tookPrincipal:false};
    book.cash-=10;sim.trades.push(t);open.push(t)
